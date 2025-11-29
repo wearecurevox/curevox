@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>CureVox — AI Doctor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="brand">CureVox</div>
+  <nav id="nav-links">
+    <a href="landing.html" id="nav-home">Home</a>
+    <a href="chat.html" id="nav-chat">AI Doctor</a>
+    <a href="dashboard.html" id="nav-dashboard">Dashboard</a>
+    <a href="about.html" id="nav-about">About</a>
+    <span id="auth-area"></span>
+  </nav>
+</header>
+
+<main style="padding:32px 8%;">
+  <div style="display:flex; gap:24px;">
+    <div style="flex:1;">
+      <div id="chatWindow" class="chat-window"></div>
+
+      <form id="chatForm" class="chat-form">
+        <input id="symptomInput" type="text" placeholder="Describe symptoms..." class="input"/>
+        <select id="langInput" class="select">
+          <option value="en">English</option>
+          <option value="hi">Hindi</option>
+          <option value="ta">Tamil</option>
+          <option value="te">Telugu</option>
+        </select>
+        <button class="btn btn-primary" type="submit">Send</button>
+      </form>
+    </div>
+
+    <div style="width:420px;">
+      <div class="panel">
+        <h3>Live Cough Analysis</h3>
+        <canvas id="spectrogram" class="spectrogram"></canvas>
+        <div class="row">
+          <button id="startRecBtn" class="btn btn-primary">Start</button>
+          <button id="stopRecBtn" class="btn btn-outline" disabled>Stop</button>
+        </div>
+        <audio id="audioPlayback" controls style="display:none; width:100%"></audio>
+        <div id="result" class="result-text"></div>
+      </div>
+
+      <div class="panel">
+        <h3>Rash Detection</h3>
+        <input id="rashInput" type="file" accept="image/*" class="file-upload">
+        <button id="uploadRashBtn" class="btn btn-primary" style="width:100%">Analyze</button>
+        <div id="rashResult" class="result-text"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- <script>
+(function(){
+  // NAV + AUTH (same logic across pages)
+  const token = localStorage.getItem("curevox_token");
+  const name = localStorage.getItem("curevox_name");
+  const authArea = document.getElementById("auth-area");
+  if (token && name) {
+    authArea.innerHTML = `<span class="hello">Hello, ${name}</span>
+      <button onclick="logout()" class="btn btn-outline auth-btn">Logout</button>`;
+  } else {
+    // redirect to login if not logged in
+    window.location.href = "login.html";
+    return;
+  }
+  window.logout = function(){
+    localStorage.removeItem("curevox_token");
+    localStorage.removeItem("curevox_name");
+    localStorage.removeItem("curevox_email");
+    window.location.href = "login.html";
+  };
+
+  // Highlight active
+  document.getElementById("nav-chat").classList.add("active");
+})();
+</script> -->
+
+<!-- Chat UI logic (external file) -->
+<script src="chat.js"></script>
+</body>
+</html>

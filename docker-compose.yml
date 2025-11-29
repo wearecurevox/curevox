@@ -1,0 +1,29 @@
+services:
+  redis:
+    image: redis:7
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+
+  backend:
+    build: ./backend
+    container_name: curevox-backend
+    restart: on-failure
+    ports:
+      - "5001:5001"
+    depends_on:
+      - redis
+    environment:
+      - FLASK_ENV=production
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - CELERY_RESULT_BACKEND=redis://redis:6379/0
+
+  worker:
+    build: ./backend
+    container_name: curevox-worker
+    command: celery -A celery_worker.celery worker --loglevel=info -Q celery
+    depends_on:
+      - redis
+    environment:
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - CELERY_RESULT_BACKEND=redis://redis:6379/0

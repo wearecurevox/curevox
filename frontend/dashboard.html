@@ -1,0 +1,84 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>CureVox — Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="brand">CureVox</div>
+  <nav id="nav-links">
+    <a href="landing.html" id="nav-home">Home</a>
+    <a href="chat.html" id="nav-chat">AI Doctor</a>
+    <a href="dashboard.html" id="nav-dashboard">Dashboard</a>
+    <a href="about.html" id="nav-about">About</a>
+    <span id="auth-area"></span>
+  </nav>
+</header>
+
+<main style="padding:40px 8%;">
+  <h2>Hello, <span id="username"></span> 👋</h2>
+  <p style="color:var(--muted); margin-bottom:20px;">Your recent health activity.</p>
+
+  <div class="pitch-grid">
+    <div class="card">Last Cough Test: Normal</div>
+    <div class="card">Last Rash Scan: No Severe Redness</div>
+    <div class="card">Chat Sessions: 7</div>
+  </div>
+
+  <div style="margin-top:24px;">
+    <button id="downloadReport" class="btn btn-primary">Download Health Report</button>
+  </div>
+</main>
+
+<script>
+(function(){
+  const token = localStorage.getItem("curevox_token");
+  const name = localStorage.getItem("curevox_name");
+  const authArea = document.getElementById("auth-area");
+  if (!token || !name) {
+    window.location.href = "login.html";
+    return;
+  }
+  authArea.innerHTML = `<span class="hello">Hello, ${name}</span>
+    <button onclick="logout()" class="btn btn-outline auth-btn">Logout</button>`;
+  document.getElementById("username").textContent = name;
+  document.getElementById("nav-dashboard").classList.add("active");
+
+  window.logout = function(){
+    localStorage.removeItem("curevox_token");
+    localStorage.removeItem("curevox_name");
+    localStorage.removeItem("curevox_email");
+    window.location.href = "login.html";
+  };
+
+  document.getElementById("downloadReport").onclick = async () => {
+    // optional: call backend export/report (if backend deployed)
+    const backend = "http://127.0.0.1:5001";
+    const payload = {
+      symptoms: {example: "fever and cough"},
+      audio: {example: "dry cough"},
+      rash: {example: "mild inflammation"}
+    };
+    try {
+      const res = await fetch(backend + "/export/report", {
+        method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify(payload)
+      });
+      const j = await res.json();
+      // weasyprint fallback returns json with HTML
+      if (j.ok && j.payload && j.payload.html) {
+        const w = window.open();
+        w.document.write(j.payload.html);
+      } else {
+        alert("Report requested - check backend or save from dashboard.");
+      }
+    } catch (e) {
+      alert("Unable to contact backend for report.");
+    }
+  };
+})();
+</script>
+</body>
+</html>

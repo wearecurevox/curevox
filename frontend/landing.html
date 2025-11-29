@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>CureVox — Instant AI Triage</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Unified nav -->
+<header class="nav">
+  <div class="brand">CureVox</div>
+  <nav id="nav-links">
+    <a href="landing.html" id="nav-home">Home</a>
+    <a href="chat.html" id="nav-chat">AI Doctor</a>
+    <a href="dashboard.html" id="nav-dashboard">Dashboard</a>
+    <a href="about.html" id="nav-about">About</a>
+    <span id="auth-area"></span>
+  </nav>
+</header>
+
+<main class="hero">
+  <div class="hero-card">
+    <h1>Instant, Private AI Health Analysis</h1>
+    <p class="lead">Analyze coughs, symptoms, and skin — fast, private, and easy.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="chat.html">Try AI Doctor</a>
+      <a class="btn btn-outline" href="#biz">Business Model</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="mock-device">
+      <div class="mock-screen">
+        <div class="pill">🎤 Cough Check</div>
+        <div class="result">Dry cough detected<br>Confidence: 82%</div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<section class="features">
+  <div class="feature">
+    <div class="icon">🎙️</div>
+    <h3>Cough Analysis</h3>
+    <p>30s spectrogram + classification.</p>
+  </div>
+  <div class="feature">
+    <div class="icon">📸</div>
+    <h3>Skin Detection</h3>
+    <p>Upload a rash photo for instant insights.</p>
+  </div>
+  <div class="feature">
+    <div class="icon">🤖</div>
+    <h3>Symptom Chat</h3>
+    <p>Conversational triage for next steps.</p>
+  </div>
+</section>
+
+<section id="biz" class="pitch">
+  <h2>Business Model</h2>
+  <p><strong>B2B SaaS</strong> — clinics & telemedicine. <strong>B2C Freemium</strong> for consumers.</p>
+  <div class="pitch-grid">
+    <div class="card">Clinic widget licensing</div>
+    <div class="card">API billing per call</div>
+    <div class="card">White-label integrations</div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div>© 2025 CureVox</div>
+  <div><a href="about.html">About</a> · <a href="privacy.html">Privacy</a></div>
+</footer>
+
+<!-- NAV + AUTH SCRIPT (paste on every page) -->
+<script>
+(function(){
+  const token = localStorage.getItem("curevox_token");
+  const name = localStorage.getItem("curevox_name");
+  const authArea = document.getElementById("auth-area");
+  if (token && name) {
+    authArea.innerHTML = `<span class="hello">Hello, ${name}</span>
+      <button onclick="logout()" class="btn btn-outline auth-btn">Logout</button>`;
+  } else {
+    authArea.innerHTML = `<a href="login.html" class="btn auth-btn">Login</a>
+      <a href="signup.html" class="btn btn-outline auth-btn">Sign up</a>`;
+  }
+
+  window.logout = function(){
+    localStorage.removeItem("curevox_token");
+    localStorage.removeItem("curevox_name");
+    localStorage.removeItem("curevox_email");
+    window.location.href = "login.html";
+  };
+
+  // Active link highlighting
+  const path = window.location.pathname.split("/").pop();
+  if (path.includes("landing") || path === "") document.getElementById("nav-home").classList.add("active");
+  if (path.includes("chat")) document.getElementById("nav-chat").classList.add("active");
+  if (path.includes("dashboard")) document.getElementById("nav-dashboard").classList.add("active");
+  if (path.includes("about")) document.getElementById("nav-about").classList.add("active");
+})();
+</script>
+</body>
+</html>

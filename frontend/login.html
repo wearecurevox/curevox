@@ -1,0 +1,74 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>CureVox — Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="brand">CureVox</div>
+  <nav id="nav-links">
+    <a href="landing.html" id="nav-home">Home</a>
+    <a href="chat.html" id="nav-chat">AI Doctor</a>
+    <a href="dashboard.html" id="nav-dashboard">Dashboard</a>
+    <a href="about.html" id="nav-about">About</a>
+    <span id="auth-area"></span>
+  </nav>
+</header>
+
+<main class="hero-card" style="max-width:420px; margin:60px auto;">
+  <h2>Welcome Back</h2>
+  <input id="email" class="input" type="email" placeholder="Email">
+  <button id="loginBtn" class="btn btn-primary" style="width:100%; margin-top:10px;">Sign in</button>
+  <p style="margin-top:12px; color:var(--muted)">Demo login auto-generates a token.</p>
+  <p style="margin-top:12px; color:var(--muted)">
+    Don't have an account? <a href="signup.html" style="color:var(--accent); text-decoration:none;">Sign up</a>
+  </p>
+</main>
+
+<script>
+(function(){
+  // set nav auth area for logged-out view
+  const authArea = document.getElementById("auth-area");
+  const name = localStorage.getItem("curevox_name");
+  if (name) {
+    authArea.innerHTML = `<span class="hello">Hello, ${name}</span>
+      <button onclick="logout()" class="btn btn-outline auth-btn">Logout</button>`;
+  } else {
+    authArea.innerHTML = `<a href="login.html" class="btn auth-btn">Login</a>
+      <a href="signup.html" class="btn btn-outline auth-btn">Sign up</a>`;
+  }
+  window.logout = function(){
+    localStorage.removeItem("curevox_token");
+    localStorage.removeItem("curevox_name");
+    localStorage.removeItem("curevox_email");
+    window.location.href = "login.html";
+  };
+
+  document.getElementById("loginBtn").onclick = async () => {
+    const email = document.getElementById("email").value.trim();
+    if (!email) { alert("Enter email"); return; }
+    const backend = "http://127.0.0.1:5001";
+    try {
+      const res = await fetch(backend + "/auth/demo_signup", {
+        method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({email})
+      });
+      const j = await res.json();
+      if (j.ok && j.payload && j.payload.token) {
+        localStorage.setItem("curevox_token", j.payload.token);
+        localStorage.setItem("curevox_name", email.split("@")[0]);
+        localStorage.setItem("curevox_email", email);
+        window.location.href = "dashboard.html";
+      } else {
+        alert("Login failed");
+      }
+    } catch (e) {
+      alert("Unable to contact backend for demo login.");
+    }
+  };
+})();
+</script>
+</body>
+</html>

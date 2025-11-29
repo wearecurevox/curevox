@@ -1,0 +1,51 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>About — CureVox</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="brand">CureVox</div>
+  <nav id="nav-links">
+    <a href="landing.html" id="nav-home">Home</a>
+    <a href="chat.html" id="nav-chat">AI Doctor</a>
+    <a href="dashboard.html" id="nav-dashboard">Dashboard</a>
+    <a href="about.html" id="nav-about">About</a>
+    <span id="auth-area"></span>
+  </nav>
+</header>
+
+<main style="padding:40px 8%;">
+  <h1>About CureVox</h1>
+  <p style="max-width:760px; color:var(--muted);">
+    CureVox provides fast, privacy-first triage using AI for coughs and skin conditions,
+    plus a conversational symptom assistant. Designed for clinics and consumers.
+  </p>
+</main>
+
+<script>
+(function(){
+  const token = localStorage.getItem("curevox_token");
+  const name = localStorage.getItem("curevox_name");
+  const authArea = document.getElementById("auth-area");
+  if (token && name) {
+    authArea.innerHTML = `<span class="hello">Hello, ${name}</span>
+      <button onclick="logout()" class="btn btn-outline auth-btn">Logout</button>`;
+  } else {
+    authArea.innerHTML = `<a href="login.html" class="btn auth-btn">Login</a>
+      <a href="signup.html" class="btn btn-outline auth-btn">Sign up</a>`;
+  }
+  window.logout = function(){
+    localStorage.removeItem("curevox_token");
+    localStorage.removeItem("curevox_name");
+    localStorage.removeItem("curevox_email");
+    window.location.href = "login.html";
+  };
+  document.getElementById("nav-about").classList.add("active");
+})();
+</script>
+</body>
+</html>
